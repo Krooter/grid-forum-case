@@ -1,0 +1,17 @@
+bin/
+obj/
+*.user
+.vs/
+.idea/
+TestResults/
+.env
+
+# The forum client: its build output goes to the gateway web root (D-25)
+src/Gateways/ApiGateway/wwwroot/
+node_modules/
+
+# macOS
+.DS_Store
+
+# Private interview prep, never pushed
+docs/interview-prep.md

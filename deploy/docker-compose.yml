@@ -1,0 +1,139 @@
+# The prototype (spec/references/00-architecture.md §4): the API gateway with the demo page, RabbitMQ, one PostgreSQL
+# per service, four services. Run from the project root:
+#
+#   docker compose -f deploy/docker-compose.yml up --build -d     start everything
+#   docker compose -f deploy/docker-compose.yml down -v           stop and drop the databases
+#
+# Every password and key in this file is for local use only.
+name: soft-test
+
+x-build: &build
+  context: ..
+  dockerfile: deploy/docker/service.Dockerfile
+
+x-db-build: &db-build
+  context: ..
+  dockerfile: deploy/docker/db.Dockerfile
+
+x-service-env: &service-env
+  Messaging__RabbitMq: amqp://guest:guest@rabbitmq:5672
+  Jwt__Secret: local-only-jwt-secret-0123456789abcdef0123456789
+
+x-service-depends: &rabbit-ready
+  rabbitmq:
+    condition: service_healthy
+
+services:
+  # ── the client's entry point ───────────────────────────────────────────────
+  api-gateway:
+    image: soft-test/api-gateway
+    # Its own Dockerfile: a Node stage builds the demo page into the gateway's web root (D-23).
+    build: { context: .., dockerfile: deploy/docker/gateway.Dockerfile }
+    environment:
+      # A hyphen in an environment variable's name doesn't survive every shell, so the destination is "primary".
+      ReverseProxy__Clusters__users__Destinations__primary__Address: http://users-service:8080
+      ReverseProxy__Clusters__posts__Destinations__primary__Address: http://posts-service:8080
+      ReverseProxy__Clusters__reports__Destinations__primary__Address: http://reports-service:8080
+      ReverseProxy__Clusters__moderation__Destinations__primary__Address: http://moderation-service:8080
+    ports: ["5100:8080"]
+    depends_on: [users-service, posts-service, reports-service, moderation-service]
+
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672" # management UI: guest / guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # ── users ──────────────────────────────────────────────────────────────────
+  users-db:
+    image: soft-test/users-db
+    build: { <<: *db-build, args: { DB_NAME: users } }
+    environment: { POSTGRES_PASSWORD: users-local-only }
+    ports: ["5441:5432"]
+    volumes: [users-db-data:/var/lib/postgresql/data]
+
+  users-service:
+    image: soft-test/users-service
+    build: { <<: *build, args: { SRC_DIR: src/Services/Users, PROJECT: Users.API } }
+    environment:
+      <<: *service-env
+      ConnectionStrings__Db: Host=users-db;Database=users;Username=users;Password=users-local-only
+      Seed__SupportUsername: maria
+      Seed__SupportDisplayName: Maria Ionescu
+      Seed__SupportPassword: support-local-only
+    ports: ["5101:8080"] # published for looking inside; clients use the gateway
+    depends_on:
+      <<: *rabbit-ready
+      users-db: { condition: service_healthy }
+
+  # ── posts ──────────────────────────────────────────────────────────────────
+  posts-db:
+    image: soft-test/posts-db
+    build: { <<: *db-build, args: { DB_NAME: posts } }
+    environment: { POSTGRES_PASSWORD: posts-local-only }
+    ports: ["5442:5432"]
+    volumes: [posts-db-data:/var/lib/postgresql/data]
+
+  posts-service:
+    image: soft-test/posts-service
+    build: { <<: *build, args: { SRC_DIR: src/Services/Posts, PROJECT: Posts.API } }
+    environment:
+      <<: *service-env
+      ConnectionStrings__Db: Host=posts-db;Database=posts;Username=posts;Password=posts-local-only
+    ports: ["5102:8080"]
+    depends_on:
+      <<: *rabbit-ready
+      posts-db: { condition: service_healthy }
+
+  # ── reports ────────────────────────────────────────────────────────────────
+  reports-db:
+    image: soft-test/reports-db
+    build: { <<: *db-build, args: { DB_NAME: reports } }
+    environment: { POSTGRES_PASSWORD: reports-local-only }
+    ports: ["5443:5432"]
+    volumes: [reports-db-data:/var/lib/postgresql/data]
+
+  reports-service:
+    image: soft-test/reports-service
+    build: { <<: *build, args: { SRC_DIR: src/Services/Reports, PROJECT: Reports.API } }
+    environment:
+      <<: *service-env
+      ConnectionStrings__Db: Host=reports-db;Database=reports;Username=reports;Password=reports-local-only
+      Reports__BlockThreshold: 5
+    ports: ["5103:8080"]
+    depends_on:
+      <<: *rabbit-ready
+      reports-db: { condition: service_healthy }
+
+  # ── moderation ─────────────────────────────────────────────────────────────
+  moderation-db:
+    image: soft-test/moderation-db
+    build: { <<: *db-build, args: { DB_NAME: moderation } }
+    environment: { POSTGRES_PASSWORD: moderation-local-only }
+    ports: ["5444:5432"]
+    volumes: [moderation-db-data:/var/lib/postgresql/data]
+
+  moderation-service:
+    image: soft-test/moderation-service
+    build: { <<: *build, args: { SRC_DIR: src/Services/Moderation, PROJECT: Moderation.API } }
+    environment:
+      <<: *service-env
+      ConnectionStrings__Db: Host=moderation-db;Database=moderation;Username=moderation;Password=moderation-local-only
+      # Claude assesses the reports when a key is set on the host; otherwise the keyword assessor does.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      Moderation__Assessor: ${MODERATION_ASSESSOR:-auto}
+    ports: ["5104:8080"]
+    depends_on:
+      <<: *rabbit-ready
+      moderation-db: { condition: service_healthy }
+
+volumes:
+  users-db-data:
+  posts-db-data:
+  reports-db-data:
+  moderation-db-data:

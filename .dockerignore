@@ -1,0 +1,13 @@
+**/bin
+**/obj
+**/.git
+**/*.Tests
+**/_old
+_old
+tests
+spec
+design
+docs
+plan
+**/node_modules
+**/wwwroot

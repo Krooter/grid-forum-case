@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+    <PackageReference Include="xunit.extensibility.core" />
+    <ProjectReference Include="..\..\src\BuildingBlocks\EventBus.RabbitMq\Forum.EventBus.RabbitMq.csproj" />
+    <ProjectReference Include="..\..\src\BuildingBlocks\Web\Forum.Web.csproj" />
+  </ItemGroup>
+
+</Project>

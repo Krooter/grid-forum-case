@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NetArchTest.Rules" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <ProjectReference Include="..\..\src\Services\Users\Users.Domain\Users.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Services\Users\Users.Application\Users.Application.csproj" />
+    <ProjectReference Include="..\..\src\Services\Users\Users.Infrastructure\Users.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Services\Users\Users.API\Users.API.csproj" />
+    <ProjectReference Include="..\..\src\Services\Posts\Posts.Domain\Posts.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Services\Posts\Posts.Application\Posts.Application.csproj" />
+    <ProjectReference Include="..\..\src\Services\Posts\Posts.Infrastructure\Posts.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Services\Posts\Posts.API\Posts.API.csproj" />
+    <ProjectReference Include="..\..\src\Services\Reports\Reports.Domain\Reports.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Services\Reports\Reports.Application\Reports.Application.csproj" />
+    <ProjectReference Include="..\..\src\Services\Reports\Reports.Infrastructure\Reports.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Services\Reports\Reports.API\Reports.API.csproj" />
+    <ProjectReference Include="..\..\src\Services\Moderation\Moderation.Domain\Moderation.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Services\Moderation\Moderation.Application\Moderation.Application.csproj" />
+    <ProjectReference Include="..\..\src\Services\Moderation\Moderation.Infrastructure\Moderation.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Services\Moderation\Moderation.API\Moderation.API.csproj" />
+    <ProjectReference Include="..\..\src\Gateways\ApiGateway\ApiGateway.csproj" />
+  </ItemGroup>
+
+</Project>

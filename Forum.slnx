@@ -1,0 +1,62 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/" />
+  <Folder Name="/src/BuildingBlocks/Common.Domain/">
+    <Project Path="src/BuildingBlocks/Common.Domain/Forum.Common.Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/BuildingBlocks/EventBus.RabbitMq/">
+    <Project Path="src/BuildingBlocks/EventBus.RabbitMq/Forum.EventBus.RabbitMq.csproj" />
+  </Folder>
+  <Folder Name="/src/BuildingBlocks/EventBus/">
+    <Project Path="src/BuildingBlocks/EventBus/Forum.EventBus.csproj" />
+  </Folder>
+  <Folder Name="/src/BuildingBlocks/Logging/">
+    <Project Path="src/BuildingBlocks/Logging/Forum.Logging.csproj" />
+  </Folder>
+  <Folder Name="/src/BuildingBlocks/Persistence/">
+    <Project Path="src/BuildingBlocks/Persistence/Forum.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/src/BuildingBlocks/Web/">
+    <Project Path="src/BuildingBlocks/Web/Forum.Web.csproj" />
+  </Folder>
+  <Folder Name="/src/Gateways/">
+    <Project Path="src/Gateways/ApiGateway.Tests/ApiGateway.Tests.csproj" />
+    <Project Path="src/Gateways/ApiGateway/ApiGateway.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/Moderation/">
+    <Project Path="src/Services/Moderation/Moderation.API/Moderation.API.csproj" />
+    <Project Path="src/Services/Moderation/Moderation.Application/Moderation.Application.csproj" />
+    <Project Path="src/Services/Moderation/Moderation.Domain/Moderation.Domain.csproj" />
+    <Project Path="src/Services/Moderation/Moderation.Infrastructure/Moderation.Infrastructure.csproj" />
+    <Project Path="src/Services/Moderation/Moderation.Tests/Moderation.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Posts/">
+    <Project Path="src/Services/Posts/Posts.API/Posts.API.csproj" />
+    <Project Path="src/Services/Posts/Posts.Application/Posts.Application.csproj" />
+    <Project Path="src/Services/Posts/Posts.Domain/Posts.Domain.csproj" />
+    <Project Path="src/Services/Posts/Posts.Infrastructure/Posts.Infrastructure.csproj" />
+    <Project Path="src/Services/Posts/Posts.Tests/Posts.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Reports/">
+    <Project Path="src/Services/Reports/Reports.API/Reports.API.csproj" />
+    <Project Path="src/Services/Reports/Reports.Application/Reports.Application.csproj" />
+    <Project Path="src/Services/Reports/Reports.Domain/Reports.Domain.csproj" />
+    <Project Path="src/Services/Reports/Reports.Infrastructure/Reports.Infrastructure.csproj" />
+    <Project Path="src/Services/Reports/Reports.Tests/Reports.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Users/">
+    <Project Path="src/Services/Users/Users.API/Users.API.csproj" />
+    <Project Path="src/Services/Users/Users.Application/Users.Application.csproj" />
+    <Project Path="src/Services/Users/Users.Domain/Users.Domain.csproj" />
+    <Project Path="src/Services/Users/Users.Infrastructure/Users.Infrastructure.csproj" />
+    <Project Path="src/Services/Users/Users.Tests/Users.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ArchitectureTests/ArchitectureTests.csproj" />
+    <Project Path="tests/EndToEndTests/EndToEndTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Testing/">
+    <Project Path="tests/Testing/Forum.Testing.csproj" />
+  </Folder>
+</Solution>

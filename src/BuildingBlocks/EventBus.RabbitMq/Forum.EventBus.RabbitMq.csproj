@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="RabbitMQ.Client" />
+    <ProjectReference Include="..\EventBus\Forum.EventBus.csproj" />
+    <ProjectReference Include="..\Persistence\Forum.Persistence.csproj" />
+  </ItemGroup>
+
+</Project>

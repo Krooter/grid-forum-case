@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <PackageReference Include="Yarp.ReverseProxy" />
+    <ProjectReference Include="..\..\BuildingBlocks\Web\Forum.Web.csproj" />
+    <ProjectReference Include="..\..\BuildingBlocks\Logging\Forum.Logging.csproj" />
+  </ItemGroup>
+
+</Project>

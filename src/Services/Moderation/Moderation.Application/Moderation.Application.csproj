@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Moderation.Domain\Moderation.Domain.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\EventBus\Forum.EventBus.csproj" />
+  </ItemGroup>
+
+</Project>

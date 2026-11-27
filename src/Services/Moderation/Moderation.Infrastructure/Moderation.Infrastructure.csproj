@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Anthropic" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+    <ProjectReference Include="..\Moderation.Application\Moderation.Application.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Persistence\Forum.Persistence.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\EventBus.RabbitMq\Forum.EventBus.RabbitMq.csproj" />
+  </ItemGroup>
+
+</Project>
